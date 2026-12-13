@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Encuesta de Seguridad Pública Culiacán</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="progress-container">
+    <div id="progressBar" class="progress-bar"></div>
+  </div>
+
+  <div class="container">
+    <div id="offlineIndicator" class="offline-badge" style="display: none;">
+      <span id="pendingCount">0</span> encuestas por sincronizar.
+      <button id="btnSync" class="btn-sync">Sincronizar ahora</button>
+    </div>
+
+    <header class="header">
+      <div class="logo-container">
+        <img src="cp_in.png" alt="Culiacán Participa" class="header-logo">
+        <img src="nau2.png" alt="NAU" class="header-logo">
+      </div>
+      <div class="header-text-box">
+        <h1>Plataforma Ciudadana de Percepción de Seguridad Pública de Culiacán</h1>
+        <h2>Sección I. Registro de Datos y Percepción Ciudadana</h2>
+        <p class="subtitle">Captura Digital - v4.16 (Soluciones Completas)</p>
+      </div>
+    </header>
+
+    <form id="ensuForm" novalidate>
+      <!-- Datos Generales -->
+      <div class="card">
+        <div class="card-title">Datos Generales</div>
+        <div class="grid-2">
+          <div class="form-group"><label>Ciudad / Municipio:</label><input type="text" name="ciudad" value="Culiacán" required></div>
+          <div class="form-group" style="position: relative;">
+            <label>Colonia / Localidad:</label>
+            <input type="text" id="colonia_input" name="colonia_input" placeholder="Escriba para buscar..." autocomplete="off" required>
+            <div id="contenedor-resultados" class="autocomplete-suggestions"></div>
+          </div>
+          <div class="form-group">
+            <label>Sexo:</label>
+            <select name="sexo" required>
+              <option value="" disabled selected>Seleccione...</option>
+              <option value="1">1. Hombre</option>
+              <option value="2">2. Mujer</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Edad:</label><input type="number" name="edad" min="18" max="99" required></div>
+          <div class="form-group">
+            <label>Perfil:</label>
+            <select name="perfil_entrevistado" required onchange="togglePerfilOtro(this)">
+              <option value="" disabled selected>Seleccione...</option>
+              <option value="Ciudadano">1. Ciudadano(a)</option>
+              <option value="Empresario">2. Empresario(a)</option>
+              <option value="Lider">3. Líder Comunitario</option>
+              <option value="Otro">Otro (Especifique)</option>
+            </select>
+          </div>
+          <div class="form-group" id="contenedor_select_org">
+            <label>Organización:</label>
+            <select id="organizacion" name="organizacion" required onchange="toggleOrgOtro(this)">
+              <option value="" disabled selected>Seleccione...</option>
+              <option value="SER POLICÍA">SER POLICÍA</option>
+              <option value="MAPASIN">MAPASIN</option>
+              <option value="CULIACAN PARTICIPA">CULIACÁN PARTICIPA</option>
+              <option value="NAU">NAU</option>
+              <option value="Otro">Otro (Especifique)</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Fecha:</label><input type="text" id="fecha_captura_display" readonly style="background-color: #f1f5f9;"></div>
+        </div>
+      </div>
+
+      <!-- 1.1 a 1.7 -->
+      <div class="card">
+        <div class="card-title">1.1 ¿Considera que vivir actualmente en su ciudad es seguro o inseguro?</div>
+        <div class="options-group">
+          <label class="radio-label-box"><input type="radio" name="p1_1" value="1" required> 1. Seguro(a)</label>
+          <label class="radio-label-box"><input type="radio" name="p1_1" value="2"> 2. Inseguro(a)</label>
+          <label class="radio-label-box"><input type="radio" name="p1_1" value="9"> 9. NS/NR</label>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">1.2 En los siguientes lugares, ¿se siente seguro(a) o inseguro(a)?</div>
+        <div class="table-responsive"><table class="survey-table"><thead><tr><th>Lugar</th><th>1. Seg</th><th>2. Inseg</th><th>3. N/A</th><th>9. NS</th></tr></thead><tbody id="tabla_p1_2"></tbody></table></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">1.3 Respecto a la delincuencia, ¿cómo considera que será el próximo año?</div>
+        <div class="options-group">
+          <label class="radio-label-box"><input type="radio" name="p1_3" value="1" required> 1. Mejorará</label>
+          <label class="radio-label-box"><input type="radio" name="p1_3" value="2"> 2. Igual de bien</label>
+          <label class="radio-label-box"><input type="radio" name="p1_3" value="3"> 3. Igual de mal</label>
+          <label class="radio-label-box"><input type="radio" name="p1_3" value="4"> 4. Empeorará</label>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">1.4 En los últimos 3 meses, ¿ha visto o escuchado situaciones de riesgo?</div>
+        <div class="table-responsive"><table class="survey-table"><thead><tr><th>Situación</th><th>1. Sí</th><th>2. No</th><th>9. NS</th></tr></thead><tbody id="tabla_p1_4"></tbody></table></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">1.5 ¿Cambió sus hábitos por temor a sufrir algún delito?</div>
+        <div class="table-responsive"><table class="survey-table"><thead><tr><th>Hábito</th><th>1. Sí</th><th>2. No</th><th>3. N/A</th><th>9. NS</th></tr></thead><tbody id="tabla_p1_5"></tbody></table></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">1.6 Medios por los que se entera de la delincuencia (Máx 3):</div>
+        <div class="checkbox-grid" id="contenedor_p1_6"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">1.7 Desempeño de Autoridades:</div>
+        <div class="table-responsive"><table class="survey-table"><thead><tr><th>Autoridad</th><th>1. Muy Ef.</th><th>2. Algo Ef.</th><th>3. Poco Ef.</th><th>4. Nada Ef.</th><th>9. NS</th></tr></thead><tbody id="tabla_p1_7"></tbody></table></div>
+      </div>
+
+      <!-- SECCIONES DE RESPONSABILIDAD Y LIDERAZGO -->
+      <div class="card" style="border-left: 5px solid #1e3a8a; background-color: #f8fafc;">
+        <div class="card-title">Responsabilidad y Liderazgo</div>
+        <div class="form-group">
+          <label><b>1.8 Independientemente de la obligación legal del Gobierno, ¿cuál considera que es el papel de la ciudadanía?</b></label>
+          <select name="p1_11_rol_ciudadano" required>
+            <option value="" disabled selected>Seleccione...</option>
+            <option value="Exigencia">Limitarse a exigir que el Gobierno cumpla</option>
+            <option value="Colaboracion">Colaborar activamente (denuncia, redes vecinales)</option>
+            <option value="Educacion">Enfocarse en valores desde la familia</option>
+            <option value="Ninguno">Ninguno, el ciudadano no debe involucrarse</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin-top:15px;">
+          <label><b>1.9 ¿Quién considera usted que debería ENCABEZAR los esfuerzos de seguridad en Culiacán?</b></label>
+          <select name="p1_12_liderazgo" required>
+            <option value="" disabled selected>Seleccione...</option>
+            <option value="Federal">Gobierno Federal (Fuerzas Armadas / GN)</option>
+            <option value="Local">Gobierno Estatal y Municipal (Policías Locales)</option>
+            <option value="Coordinado">Coordinación: Gobierno, Empresas y Sociedad Civil</option>
+            <option value="Ciudadano">Un comité ciudadano independiente</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- SECCIÓN 1.10 CON CAJEROS INCLUIDOS -->
+      <div class="card" style="border-left: 5px solid #0284c7; background-color: #f0f9ff;">
+        <div class="card-title">1.10 Soluciones Prioritarias</div>
+        <p style="font-size: 0.85rem; color: #0369a1; margin-bottom: 15px;">Seleccione la mejora que considera más urgente para cada punto:</p>
+        <div class="grid-2">
+          <div class="form-group">
+            <label><b>En las CALLES:</b></label>
+            <select name="p1_9_solucion_calles" required>
+              <option value="" disabled selected>Seleccione mejora...</option>
+              <option value="Iluminacion">Más luminarias LED blancas</option>
+              <option value="Patrullaje">Patrullajes preventivos constantes</option>
+              <option value="Limpieza">Limpiar baldíos/reparar banquetas</option>
+              <option value="Tecnologia">Cámaras conectadas al C4</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label><b>En los PARQUES:</b></label>
+            <select name="p1_9_solucion_parques" required>
+              <option value="" disabled selected>Seleccione mejora...</option>
+              <option value="Iluminacion">Mejorar alumbrado en andadores</option>
+              <option value="Vigilancia">Guardia o policía permanente</option>
+              <option value="Mantenimiento">Poda de maleza y mantenimiento</option>
+              <option value="Actividades">Eventos deportivos y vecinales</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label><b>En CAJEROS AUTOMÁTICOS:</b></label>
+            <select name="p1_9_solucion_cajeros" required>
+              <option value="" disabled selected>Seleccione mejora...</option>
+              <option value="Patrullaje">Patrullas en zonas bancarias</option>
+              <option value="Privacidad">Muros o mamparas de privacidad</option>
+              <option value="Ubicacion">Cajeros solo en lugares cerrados/concurridos</option>
+              <option value="Tecnologia">Botones de pánico y cámaras</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label><b>Para confiar más en POLICÍA MUNICIPAL:</b></label>
+            <select name="p1_9_solucion_confianza" required>
+              <option value="" disabled selected>Seleccione acción...</option>
+              <option value="Cercania">Conocer al oficial de mi zona</option>
+              <option value="Honestidad">Cero tolerancia a la corrupción</option>
+              <option value="Respuesta">Rapidez al responder llamadas</option>
+              <option value="Capacitacion">Mejor entrenamiento de los agentes</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">1.11 Otras propuestas o comentarios:</div>
+        <textarea name="p1_8_sugerencias" rows="3" placeholder="Escriba aquí..."></textarea>
+      </div>
+
+      <button type="submit" id="btnEnviar" class="btn-submit">Finalizar y Guardar</button>
+    </form>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

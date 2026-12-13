@@ -1,0 +1,35 @@
+/*
+  Hoja de estilos de respaldo para el repositorio académico.
+  El archivo styles.css original no venía incluido en el ZIP proporcionado.
+  Si cuentas con el original, reemplaza este archivo antes de la entrega.
+*/
+:root { font-family: Inter, Arial, sans-serif; color: #1f2937; background: #f4f7fb; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #f4f7fb; }
+.progress-container { position: sticky; top: 0; z-index: 20; height: 6px; background: #dbe3ef; }
+.progress-bar { height: 100%; width: 0; background: #2563eb; transition: width .25s ease; }
+.container { max-width: 980px; margin: 0 auto; padding: 20px; }
+.header { background: white; border-radius: 14px; padding: 20px; margin-bottom: 18px; box-shadow: 0 2px 12px rgba(0,0,0,.07); }
+.logo-container { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+.header-logo { max-height: 52px; max-width: 160px; object-fit: contain; }
+h1 { font-size: 1.55rem; margin: 0 0 8px; }
+h2 { font-size: 1.05rem; margin: 0; color: #475569; }
+.subtitle { color: #64748b; margin: 8px 0 0; }
+.card { background: white; border-radius: 12px; padding: 18px; margin-bottom: 16px; box-shadow: 0 2px 10px rgba(0,0,0,.06); }
+.card-title { font-weight: 700; margin-bottom: 14px; }
+.grid-2 { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+label { font-size: .93rem; }
+input, select, textarea { width: 100%; padding: 10px 11px; border: 1px solid #cbd5e1; border-radius: 8px; background: white; font: inherit; }
+.options-group, .checkbox-grid { display: grid; gap: 8px; }
+.radio-label-box { padding: 9px 11px; border: 1px solid #e2e8f0; border-radius: 8px; }
+.table-responsive { overflow-x: auto; }
+.survey-table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.survey-table th, .survey-table td { border: 1px solid #e2e8f0; padding: 8px; text-align: center; }
+.survey-table th:first-child, .survey-table td:first-child { text-align: left; }
+.btn-submit, .btn-sync { border: 0; border-radius: 9px; padding: 12px 18px; cursor: pointer; font-weight: 700; }
+.btn-submit { width: 100%; background: #1d4ed8; color: white; font-size: 1rem; }
+.btn-sync { background: #0f766e; color: white; }
+.offline-badge { margin-bottom: 14px; padding: 10px 12px; border-radius: 8px; background: #fff7ed; border: 1px solid #fed7aa; }
+.autocomplete-suggestions { position: absolute; top: 100%; left: 0; right: 0; z-index: 10; background: white; border: 1px solid #cbd5e1; border-radius: 8px; max-height: 220px; overflow-y: auto; }
+@media (max-width: 720px) { .grid-2 { grid-template-columns: 1fr; } .container { padding: 12px; } }
